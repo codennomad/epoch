@@ -25,6 +25,13 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* On touch devices, restore native cursor */
+  @media (hover: none) {
+    body { cursor: auto; }
+    * { cursor: auto !important; }
+    #cursor { display: none !important; }
+  }
+
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Montserrat', sans-serif;
   }

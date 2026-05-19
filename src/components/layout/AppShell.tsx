@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { Outlet } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
+import { BottomNav } from './BottomNav'
+import { PWAPrompt } from '@/components/pwa/PWAPrompt'
 import { useVault } from '@/store/vault'
 
 export function AppShell() {
@@ -12,7 +14,6 @@ export function AppShell() {
 
   const autoLockMinutes = vault?.settings.autoLockMinutes ?? 5
 
-  // Auto-lock on inactivity
   useEffect(() => {
     const check = setInterval(() => {
       const idle = (Date.now() - lastActivity) / 60_000
@@ -21,15 +22,14 @@ export function AppShell() {
     return () => clearInterval(check)
   }, [lastActivity, autoLockMinutes, lock])
 
-  // Touch activity on user interaction
   useEffect(() => {
-    const events = ['click', 'keydown', 'mousemove', 'touchstart']
+    const events = ['click', 'keydown', 'mousemove', 'touchstart', 'pointerdown']
     const handler = () => touchActivity()
     events.forEach((e) => document.addEventListener(e, handler, { passive: true }))
     return () => events.forEach((e) => document.removeEventListener(e, handler))
   }, [touchActivity])
 
-  // Custom cursor
+  // Custom cursor (desktop only)
   useEffect(() => {
     const el = cursorRef.current
     if (!el) return
@@ -58,13 +58,21 @@ export function AppShell() {
       </div>
       <div className="noise-overlay" />
 
+      {/* Desktop sidebar */}
       <Sidebar />
 
-      <main className="ml-[220px] min-h-screen relative z-10">
-        <div className="max-w-5xl mx-auto px-8 py-10">
+      {/* Main content */}
+      <main className="lg:ml-[220px] min-h-screen relative z-10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10 pb-24 lg:pb-10">
           <Outlet />
         </div>
       </main>
+
+      {/* Mobile bottom nav */}
+      <BottomNav />
+
+      {/* PWA install / update prompt */}
+      <PWAPrompt />
 
       <div id="cursor" ref={cursorRef} />
     </div>

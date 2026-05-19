@@ -17,7 +17,7 @@ export function Sidebar() {
   const reviewCount = vault?.notes.filter(needsReview).length ?? 0
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-[220px] glass-panel-static border-r border-white/5 flex flex-col z-40">
+    <aside className="hidden lg:flex fixed left-0 top-0 h-full w-[220px] glass-panel-static border-r border-white/5 flex-col z-40">
       {/* Logo */}
       <div className="px-5 py-6 border-b border-white/5">
         <div className="flex items-center gap-3">
